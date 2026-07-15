@@ -4,10 +4,8 @@ package com.collegeBusTracking.backend.controller;
 import com.collegeBusTracking.backend.entity.Bus;
 import com.collegeBusTracking.backend.repository.BusRepository;
 import com.collegeBusTracking.backend.service.BusService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -26,5 +24,18 @@ public class BusController {
     public Bus saveBus(@RequestBody Bus bus) {
         return busService.saveBus(bus);
     }
-
+   @GetMapping("/buses/{id}")
+    public Bus getBusById(@PathVariable Long id)
+   {
+       return busService.getBusById(id);
+   }
+   @PutMapping("/buses/{id}")
+    public Bus updateBus(@PathVariable Long id,@RequestBody Bus updatedBus)
+   {
+       return busService.updateBus(id,updatedBus);
+   }@DeleteMapping("/buses/{id}")
+      public String deleteBus(@PathVariable Long id)
+    {
+        return busService.deleteBus(id);
+    }
 }
