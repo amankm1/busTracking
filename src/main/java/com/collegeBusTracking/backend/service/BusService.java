@@ -36,21 +36,20 @@ public class BusService {
       Bus existingBus=busRepository.findById(id).orElse(null);
       if(existingBus==null)
       {
-          return existingBus;
+          throw new BusNotFoundException("Bus not found with id " + id);
       }
       existingBus.setBusNumber(updatedBus.getBusNumber());
       existingBus.setDriverName(updatedBus.getDriverName());
       existingBus.setCapacity(updatedBus.getCapacity());
       return busRepository.save(existingBus);
     }
-    public String deleteBus(Long id)
+    public void deleteBus(Long id)
     {
         if(!busRepository.existsById(id))
         {
-            return "Bus with id: "+id+" not found";
+            throw new BusNotFoundException("Bus not found with id " + id);
         }
         busRepository.deleteById(id);
-        return "Bus Deleted Successfully.";
     }
 
 

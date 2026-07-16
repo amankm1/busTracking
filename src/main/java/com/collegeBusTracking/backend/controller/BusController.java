@@ -2,9 +2,11 @@ package com.collegeBusTracking.backend.controller;
 
 
 import com.collegeBusTracking.backend.entity.Bus;
-import com.collegeBusTracking.backend.repository.BusRepository;
 import com.collegeBusTracking.backend.service.BusService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
@@ -16,26 +18,32 @@ public class BusController {
         this.busService=busService;
     }
   @GetMapping("/buses")
-    public List<Bus> getAllBusses()
+    public ResponseEntity<List<Bus>> getAllBusses()
     {
-        return busService.getAllBuses();
+        List<Bus> buses= busService.getAllBuses();
+        return ResponseEntity.ok(buses);
     }
     @PostMapping("/buses")
-    public Bus saveBus(@RequestBody Bus bus) {
-        return busService.saveBus(bus);
+    public ResponseEntity<Bus> saveBus(@Valid @RequestBody Bus bus) {
+       Bus savedBus=busService.saveBus(bus);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedBus);
     }
    @GetMapping("/buses/{id}")
-    public Bus getBusById(@PathVariable Long id)
+    public ResponseEntity<Bus> getBusById(@PathVariable Long id)
    {
-       return busService.getBusById(id);
+       Bus bus=busService.getBusById(id);
+       return ResponseEntity.ok(bus);
    }
    @PutMapping("/buses/{id}")
-    public Bus updateBus(@PathVariable Long id,@RequestBody Bus updatedBus)
+    public ResponseEntity<Bus> updateBus(@PathVariable Long id,@RequestBody Bus updatedBus)
    {
-       return busService.updateBus(id,updatedBus);
+       Bus bus=busService.updateBus(id,updatedBus);
+       return ResponseEntity.ok(bus);
    }@DeleteMapping("/buses/{id}")
-      public String deleteBus(@PathVariable Long id)
+    public ResponseEntity<String> deleteBus(@PathVariable Long id)
     {
-        return busService.deleteBus(id);
+        busService.deleteBus(id);
+
+        return ResponseEntity.ok("Bus Deleted Successfully");
     }
 }
